@@ -360,6 +360,7 @@ slides:
                 kind: line
             groups: []
             callouts: []
+    locked: true
   - id: s_90230ca7
     type: content
     outlineRef: c0.i1
@@ -976,13 +977,143 @@ slides:
   - id: s_aaffb02b
     type: content
     outlineRef: c1.i2
-    title: 投資としての競馬
-    lead: 他の AI も進化する
+    transition: さらに
+    rationale: "指示に従い、単勝の年ごとの回収率（2010〜2025）を線グラフにし、主張を「確定時の回収率」ではなく「他のAIの進化による回収率の低下」にした。既定の chart は横棒だけなので、専用の部品 win-roi-yearly-drop にした。値の出典: branch analysis-y2025-20261124（c399b540）の analysis/y2025/results/decomp.json（code baf61844）。2010〜2023 は I_R2.by_year.*.legs.win.roi（暦年ごとに 50 万円から・時間順の当て直し・確定払戻で精算。台帳 L304 の表の「単勝 ROI−1」と同じ値）、2024・2025 は books.S_R2_wx_A1.by_year.*.legs.win.roi（凍結の模型で 2024-01〜2026-09 を 1 本で通した模擬。監視の参照 F/S と同じ帳簿、台帳 L437）。2 つは形の違う帳簿をつないでいる。平均は購入額で重みづけた手計算: 2010〜19 112.8%（2,853 脚）、2020〜25 104.3%（1,678 脚）。年ごとの値は揺れが大きい（2024 年は 127%）。原因が他のAIだという確認は題材に無く仮説（台帳 L2294 付近、L304「市場の遅い票が賢くなる」）で、アウトラインの「他の AI も進化する」に従った。"
+    steps:
+      - {}
+      - {}
+    title: 単勝回収率の推移
+    lead: "**他のAI**の進化で**回収率**が下がる"
     bullets:
-      - 利益率が悪化していく
+      - 選んだ馬を他のAIも**後から買う**
+      - オッズが下がり払戻が減る
+    visual:
+      component:
+        name: win-roi-yearly-drop
+        props:
+          values: 102.3,119.9,123.2,103.9,129.5,126.2,128.3,119.7,91.8,127.4,129.0,77.4,108.6,108.0,127.3,99.6
+          from: 2010
+          split: 2020
+          avg1: 112.8
+          avg2: 104.3
+          note: 単勝の年ごとの回収率（バックテスト）
     notes: |-
-      説明: 他の AI も進化する
-      - 利益率が悪化していく
+      さらに、もう一つ問題があります。他の AI も進化する、ということです。
+      （1 コマ目）このグラフは、単勝だけを取り出した、年ごとの回収率です。バックテストの値で、2010 年から 2025 年まで並べています。点線が 100%、つまり損益ゼロの線です。年ごとにかなり揺れますが、2010 年代は平均すると 113% ありました。
+      （めくる・2 コマ目）それが 2020 年以降は、平均 104% まで下がっています。2021 年のように、100% を大きく割る年も出てきました。
+      なぜ下がるのか。僕の予想AIは発走の約 3 分前に買う馬を決めますが、その後、締切の直前に入ってくる票が、同じ馬に集まります。すると、その馬のオッズが下がって、当たったときの払戻が減ります。当たった馬券の払戻は、2010 年ごろは買うと決めたときのオッズの 9 割ほどありましたが、2020 年代は 8 割ほど、直近は 7 割台まで減っています。
+      つまり、自分の AI が悪くなったのではなく、同じ馬を見つけて後から買う相手が賢くなっている、ということです。なので、何もしなければ利益率は悪化していきます。
+      注意点です。直前の票の主が他の AI だと確かめたわけではなく、仮説です。また、年ごとの値は買った数が少なくて揺れが大きく、2024 年のように 127% まで戻る年もあります。2023 年までと 2024 年以降は、バックテストのやり方が少し違う値をつないでいます。
+    variants:
+      - transition: さらに
+        notes: |-
+          もう一つの問題は、他の AI も進化することです。利益率はだんだん悪化していきます。
+          僕の予想AIは発走の約3分前に買う馬を決めますが、その後、締切の直前に入ってくる票が、同じ馬に集まる傾向があります。すると、その馬のオッズが下がって、払戻が減ります。
+          過去データで見ると、選んだ馬のオッズの下がり方は、2010年から2019年でおよそ2倍になりました。全部の馬で見るとほとんど変わっていないので、選んだ馬だけが狙われるように下がっています。
+          同じ買い方を定額で続けたとき、確定オッズでの回収率は、2010年代は117%ありましたが、2020年から2023年では100%を切るくらいまで落ちています。
+          この直前の票の主が他のAIだと確かめたわけではなく、あくまで仮説です。ただ、似たようなことを考える人やAIが増えるほど、優位は削られていくと考えています。
+        rationale: "事実: 選んだ馬のオッズの動き 2010年 −0.076 → 2019年 −0.160（台帳 L3376-3377 付近）、定額買いの確定オッズ回収率 1.174（2010–19）→ 0.998（2020–23）（台帳 L3374 付近）。research.md の [c1.i5][c1.i6] の項。原因が他のAIだという確認は題材に無く、台帳の仮説（L2294 付近）。アウトラインに従い「他の AI」として図示し、ノートで仮説である旨を話す。"
+        steps:
+          - {}
+          - reveal:
+              - edge:other->uma
+              - node:other
+          - reveal:
+              - edge:uma->odds
+              - node:odds
+          - reveal:
+              - edge:odds->rieki
+              - node:rieki
+          - highlight:
+              - node:rieki
+        type: content
+        title: 削られていく優位
+        lead: "**他のAI**が同じ馬を**後から買う**"
+        bullets:
+          - 選んだ馬のオッズ下落が10年で**2倍**
+          - 確定オッズの回収率 117%→100%
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: ai
+                label: 予想AI
+                icon: sym:yosou-ai
+                style: box-gray
+                position:
+                  row: 0
+                  col: 0
+              - id: uma
+                label: 馬
+                icon: sym:uma
+                style: box-gray
+                position:
+                  row: 0.5
+                  col: 1
+              - id: other
+                label: 他の AI
+                icon: sym:other-ai
+                style: box-gray
+                position:
+                  row: 1
+                  col: 0
+              - id: odds
+                label: オッズ
+                icon: sym:odds
+                style: box-gray
+                position:
+                  row: 0.5
+                  col: 2
+              - id: rieki
+                label: 利益率
+                icon: sym:riekiritsu
+                style: box-gray
+                position:
+                  row: 0.5
+                  col: 3
+            edges:
+              - from: ai
+                to: uma
+                label: 3分前に選ぶ
+                color: orange
+                arrow: true
+                kind: line
+              - from: other
+                to: uma
+                label: 直前に投票
+                color: purple
+                arrow: true
+                kind: line
+              - from: uma
+                to: odds
+                label: 下がる
+                color: navy
+                arrow: true
+                kind: line
+              - from: odds
+                to: rieki
+                label: 下がる
+                color: navy
+                arrow: true
+                kind: line
+            groups: []
+            callouts: []
+      - rationale: "別案: 年ごとの線をやめ、期間の平均 2 本だけの横棒で差を見せる。値は analysis-y2025-20261124（c399b540）の analysis/y2025/results/decomp.json の単勝の年別の購入額と損益を合算した手計算（2010〜19 は I_R2、2024・25 は S_R2_wx_A1。形の違う帳簿をつないでいる）。"
+        type: content
+        title: 単勝回収率の推移
+        lead: "**他のAI**の進化で**回収率**が下がる"
+        bullets:
+          - 選んだ馬を他のAIも**後から買う**
+          - オッズが下がり払戻が減る
+        visual:
+          chart:
+            unit: "%"
+            items:
+              - label: 2010〜19年
+                value: 112.8
+              - label: 2020〜25年
+                value: 104.3
+                highlight: true
   - id: agenda_3
     type: agenda
     outlineRef: c2
