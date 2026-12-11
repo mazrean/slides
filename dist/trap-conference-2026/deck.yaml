@@ -1,0 +1,1189 @@
+# mzslide が管理する Deck（手で編集してもよい）
+meta:
+  title: AI時代の競馬予想AI ～AI馬券師Botを添えて～
+  event: traP Conference 2026
+  author: "@mazrean"
+  outlineHash: 1966adea
+  chapters:
+    - 競馬とは
+    - 投資としての競馬
+    - 娯楽としての競馬
+    - まとめ
+symbols:
+  - id: keiba
+    term: 競馬
+    aliases: []
+    icons:
+      - mdi:horse
+      - material-symbols:trophy
+    shape: circle
+    color: teal
+  - id: uma
+    term: 馬
+    aliases: []
+    icons:
+      - mdi:horse
+    color: teal
+  - id: baken
+    term: 馬券
+    aliases: []
+    icons:
+      - mdi:ticket
+    color: teal
+  - id: hazure-baken
+    term: 外れ馬券
+    aliases:
+      - 外れ券
+    icons:
+      - mdi:ticket
+      - mdi:close-circle
+    color: gray
+  - id: yosou-ai
+    term: 競馬予想AI
+    aliases:
+      - 予想AI
+      - 予想 AI
+      - keibAI
+    icons:
+      - mdi:robot
+      - mdi:horse
+    shape: hexagon
+    color: orange
+  - id: baken-bot
+    term: AI馬券師Bot
+    aliases:
+      - 馬券師Bot
+      - Bot
+    icons:
+      - mdi:robot
+      - material-symbols:chat
+    shape: hexagon
+    color: orange
+  - id: other-ai
+    term: 他の AI
+    aliases:
+      - 他のAI
+    icons:
+      - mdi:robot
+    shape: hexagon
+    color: purple
+  - id: claude-code
+    term: Claude Code
+    aliases:
+      - Claude Agent SDK
+    icons:
+      - ri:claude-fill
+    color: gray
+  - id: discord
+    term: Discord
+    aliases: []
+    icons:
+      - ic:baseline-discord
+    color: gray
+  - id: jra-van
+    term: JRA-VAN
+    aliases:
+      - JV-Link
+    icons:
+      - mdi:database
+    color: gray
+  - id: hyou
+    term: 票
+    aliases:
+      - 票数
+      - 投票
+    icons:
+      - mdi:vote
+    color: purple
+  - id: odds
+    term: オッズ
+    aliases: []
+    icons:
+      - mdi:vote
+      - material-symbols:percent
+    color: purple
+  - id: kakekin
+    term: 掛け金
+    aliases:
+      - 購入額
+    icons:
+      - mdi:cash
+      - mdi:ticket
+    color: teal
+  - id: shouritsu
+    term: 勝率
+    aliases: []
+    icons:
+      - material-symbols:trophy
+      - material-symbols:percent
+    color: teal
+  - id: kitaichi
+    term: 期待値
+    aliases: []
+    icons:
+      - mdi:scale-balance
+    color: teal
+  - id: yosou
+    term: 予想
+    aliases: []
+    icons:
+      - mdi:target
+    color: teal
+  - id: gosen-chou
+    term: 5000兆円
+    aliases: []
+    icons:
+      - mdi:cash
+    shape: circle
+    color: green
+  - id: plan-200
+    term: $200 プラン
+    aliases:
+      - $200プラン
+    icons:
+      - material-symbols:credit-card
+    color: gray
+  - id: orukan
+    term: オルカン
+    aliases:
+      - 全世界株
+    icons:
+      - mdi:earth
+      - mdi:chart-line
+    color: gray
+  - id: riekiritsu
+    term: 利益率
+    aliases: []
+    icons:
+      - mdi:chart-line
+    shape: circle
+    color: green
+  - id: sharpe
+    term: シャープレシオ
+    aliases:
+      - 年率シャープ
+      - シャープ
+    icons:
+      - mdi:scale-balance
+      - mdi:chart-line
+    color: green
+  - id: backtest
+    term: バックテスト
+    aliases: []
+    icons:
+      - material-symbols:history
+    color: gray
+  - id: zeikin
+    term: 税金
+    aliases:
+      - 税
+    icons:
+      - mdi:bank
+    color: gray
+  - id: ichiji-shotoku
+    term: 一時所得
+    aliases: []
+    icons:
+      - mdi:bank
+      - material-symbols:receipt
+    color: gray
+  - id: keihi
+    term: 経費
+    aliases: []
+    icons:
+      - material-symbols:receipt
+    color: gray
+  - id: jitsu-rieki
+    term: 実利益
+    aliases:
+      - 利益
+    icons:
+      - material-symbols:wallet
+    shape: circle
+    color: green
+  - id: haraimodoshi
+    term: 払戻
+    aliases:
+      - 払戻金
+      - 払い戻し
+    icons:
+      - mdi:coins
+    color: green
+  - id: koujo
+    term: 控除
+    aliases:
+      - 控除率
+      - 2割控除
+    icons:
+      - mdi:scissors
+    color: gray
+  - id: suki-uma
+    term: 好きな馬
+    aliases:
+      - 推し馬
+    icons:
+      - mdi:horse
+      - mdi:heart
+    color: teal
+slides:
+  - id: title
+    type: title
+    outlineRef: meta
+  - id: profile
+    type: profile
+    outlineRef: meta
+    bullets:
+      - 19B
+      - traP Collection サーバーサイド
+      - SRE @DeNA
+  - id: s_60cd3b58
+    type: inverse
+    outlineRef: p.i0
+    rationale: "別案: ミームの叫びを紺地の 1 行だけで見せる（記号なし・感情重視）"
+    lines:
+      - 5000兆円欲しい！！
+    variants:
+      - notes: いきなりですが、5000兆円欲しいです。有名なミームですね。お金が欲しい、できれば楽して増やしたい、というのは皆さんも同じだと思います。今日はそんな気持ちから始まった話をします。
+        rationale: ミームの一言が主張。題材に裏づける事実は無いので、数字や事例は足さず、記号(sym:gosen-chou)と言い切りだけにした
+        type: content
+        title: 欲しいもの
+        lead: "**5000兆円**欲しい！！"
+        visual:
+          icons:
+            - icon: sym:gosen-chou
+              label: 5000兆円
+    source: 60cd3b58
+  - id: s_ac5be075
+    type: inverse
+    outlineRef: p.i1
+    transition: そんな
+    rationale: 既定の型は content だが、ミームを受けて落とす 1 行のオチなので inverse にした。「おすすめ…」で間を取り、2 行目を後から出す。題材・調査結果から取った事実は無い（アウトラインの文言のみ）
+    steps:
+      - {}
+      - reveal:
+          - line:2
+    lines:
+      - そんな人におすすめ…
+      - "**しない**"
+    notes: |-
+      （1 コマ目）5000兆円欲しい、そんな人に今日の話はおすすめ……
+      （間を置いてめくる）
+      しないです。今日は競馬予想 AI を作った話をしますが、先に結論を言うと、お金を増やす手段としてはおすすめしません。なぜおすすめしないのか、それでもなぜ作って楽しかったのかを、これから順にお話しします。
+    source: ac5be075
+    review:
+      pass: true
+      perceived: 「そんな人におすすめ…」と誘導しておきながら、結論は「しない」であり、おすすめしないという意外な結論を示している。
+      reason: 「そんな人におすすめ…と思いきや、しない」という意図した主張が、おすすめしないという結論としてそのまま伝わっている。
+      at: 2026-12-11T16:06:29.916Z
+  - id: agenda_1
+    type: agenda
+    outlineRef: c0
+    current: 1
+  - id: s_03200dd2
+    type: content
+    outlineRef: c0.i0
+    title: 競馬とは
+    lead: 勝つ馬を予想し、当たるとお金がもらえる
+    bullets:
+      - 掛け金の8割が分配
+      - 勝った馬に入れた人が総どり
+    notes: |-
+      説明: 勝つ馬を予想し、当たるとお金がもらえる
+      - 掛け金の8割が分配
+      - 勝った馬に入れた人が総どり
+  - id: s_90230ca7
+    type: content
+    outlineRef: c0.i1
+    rationale: "当たり外れで揺れる収支の平均が、回数とともに期待値の線に寄る様子を既存の部品 ev-swing-then-converge で見せる（1 コマ目: 最初はブレが大きい、2 コマ目: 期待値に収束）。線は模式で、測った値ではない（題材に「収束」を示した実験は無い: research [c0.i2] 未確認）。題材・調査結果の数字は画面に出していない。ノートで触れる「年 1,000 ベット前後」は docs/design.md:8"
+    steps:
+      - {}
+      - {}
+    title: 買い続けた収支
+    lead: 回数を重ねれば**期待値**に収束する
+    bullets:
+      - 1回の当たり外れは**運**
+      - 大事なのは馬券の**期待値**
+    visual:
+      component:
+        name: ev-swing-then-converge
+        props: {}
+    transition: ただ
+    notes: |-
+      ただ、当たるかどうかは、1 回 1 回で見ると運です。
+      （1 コマ目）このグラフは、横が賭けた回数、縦がそこまでの収支の平均です。線の形はイメージで、測った値ではありません。青緑が期待値の高い馬券、灰色が期待値の低い馬券を買い続けた場合です。最初のうちは、当たり外れで大きくブレます。期待値の低い馬券のほうが、たまたま勝っていることもあります。
+      （めくる・2 コマ目）でも、回数を重ねると、ブレは小さくなって、それぞれの期待値に収束していきます。期待値の高い馬券を買い続けていれば、最後は期待値どおりに勝ちますし、低い馬券を買い続けていれば、どれだけ最初に当たっても、最後は負けます。
+      なので、競馬で勝つというのは、1 回のレースを当てることではなく、期待値の高い馬券を、数多く買い続けることです。自分の AI も、年に 1,000 回前後賭ける想定で作っています。
+      ちなみに、この収束はけっこう遅いです。約 3,000 回賭けたバックテストでも、成績の誤差はまだ大きく残りました。
+    variants:
+      - rationale: "別案: グラフの代わりに、馬券 → 1 回の結果は運 → 期待値 の流れを記号の図で見せる（図中心・数字なし）。既定の content ではなく diagram なのは、流れだけを 1 本で見せるため"
+        steps:
+          - {}
+          - reveal:
+              - edge:baken->un
+              - node:un
+          - reveal:
+              - edge:un->kitaichi
+              - node:kitaichi
+          - highlight:
+              - node:kitaichi
+        type: diagram
+        title: 買い続けた収支
+        lead: 回数を重ねれば**期待値**に収束する
+        diagram:
+          direction: right
+          nodes:
+            - id: baken
+              label: 馬券
+              icon: sym:baken
+              style: plain
+            - id: un
+              label: 1回の結果は運
+              style: box-gray
+            - id: kitaichi
+              label: 期待値
+              icon: sym:kitaichi
+              style: plain
+          edges:
+            - from: baken
+              to: un
+              label: 1回
+              color: gray
+              arrow: true
+              kind: line
+            - from: un
+              to: kitaichi
+              label: 回数を重ねる
+              color: teal
+              arrow: true
+              kind: line
+          groups: []
+          callouts: []
+    source: 90230ca7
+    review:
+      pass: true
+      perceived: 期待値の高い馬は、賭けを重ねると長期的に期待値に収束して安定して儲かり、期待値の低い馬は損をする傾向がある。
+      reason: 聴衆の受け取った主張は「期待値の高い馬は賭けを重ねると期待値に収束して安定して儲かる」で、意図した「回数を重ねれば期待値に収束する」と中身で一致している。二本の折れ線から収束のイメージが伝わっており、細部の注釈や軸ラベルが読めなくても主張は成立する。
+      at: 2026-12-11T18:56:56.353Z
+  - id: s_64ec80fc
+    type: content
+    outlineRef: c0.i2
+    transition: では
+    rationale: 指示に従い、馬ごとの勝率と票を折れ線にし、勝率に対して票が少ない馬の差だけを赤くする部品 odds-gap-lines にした。線の値（5 頭、勝率・票とも合計 100）は模式で、測った値ではない。市場がほぼ正しいこと（実勝率÷市場の確率が 0.98〜1.05、docs/analysis/README.md:25-26、平地 2016〜2026・36,090 レース・最終オッズ）はノートでだけ触れる
+    title: 狙うのは乖離
+    lead: 勝率と票の**乖離**を当てる
+    bullets:
+      - 票が**少ない**馬ほど払戻は多い
+    visual:
+      component:
+        name: odds-gap-lines
+        props: {}
+    notes: |-
+      では、期待値をプラスにするには何を当てればいいのか。答えは、勝率と票の乖離です。
+      このグラフは、横に馬を並べて、青緑の線が本当の勝率、紫の線が入った票の割合です。数字はイメージで、測った値ではありません。
+      払戻は、集まった掛け金を当てた人で分け合う仕組みでした。なので、票が少ない馬ほど、当たったときの払戻は多くなります。
+      一番人気の A は、勝率は高いですが、それ以上に票が集まっているので、買っても儲かりません。
+      狙うのは C です。勝率は高いのに、票が少ない。この赤い差が大きい馬ほど、期待値が高くなります。つまり、勝つ馬を当てるゲームではなく、ほかの人の見積もりのずれを当てるゲームです。
+      ただ、これが難しいです。過去のデータで見ると、票から出した確率はほぼ正しくて、実際の勝率との比は、ほとんどの人気帯で 0.98 から 1.05 に収まっています（平地 2016〜2026 年の約 3 万 6 千レース、最終オッズ）。ずれは小さく、そのわずかな所を当てる必要があります。
+    variants:
+      - rationale: "別案: 箇条書きなし。勝率と票の 2 つの記号を点線で結び、その間（乖離）だけを最後に赤くする図中心の案"
+        steps:
+          - {}
+          - highlight:
+              - edge:shouritsu->hyou
+        type: content
+        title: 狙うのは乖離
+        lead: 勝率と票の**乖離**を当てる
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: shouritsu
+                label: 勝率
+                icon: sym:shouritsu
+                style: plain
+              - id: hyou
+                label: 票
+                icon: sym:hyou
+                style: plain
+            edges:
+              - from: shouritsu
+                to: hyou
+                label: 乖離
+                dashed: true
+                color: gray
+                arrow: false
+                kind: line
+            groups: []
+            callouts: []
+    locked: true
+  - id: s_c1fca90d
+    type: content
+    outlineRef: c0.i3
+    transition: しかも
+    rationale: "指示に従い、コマ 3（実勝率の線が AI の予想勝率から離れ、馬 D の差を赤で示す）を足し、最後のコマの主張に合わせてリードを「当てるのは AI の予想と実勝率の差」に変えた。収束はコマ 2 の図とノートで見せる。部品は vote-converge-ai を 3 段にした vote-converge-gap。折れ線の値（5 頭、合計 100）は模式で、測った値ではない。「約半分」は research.md [c0.i4]: oddslog 単勝 pool_total、6 開催日（2026-11-22・23・28・29、12-05・06）168 レースの中央値で 3 分前 52%（アウトラインは「5割以上」だが「約半分」と表記）。判断後に選んだ馬のオッズが下がる記録は台帳 L3374-3377 付近、L203。遅い票の主が AI だという確認は題材に無く仮説（L2294 付近）。「AI の予想勝率に収束」「AI の予想と実勝率の差を当てる」は登壇者の主張"
+    steps:
+      - {}
+      - {}
+      - {}
+    title: 締切直前の票
+    lead: 当てるのは**AIの予想**と**実勝率**の差
+    bullets:
+      - 票の**約半分**はAIが**3分を切って**入れる
+      - 先に入った人間の票は関係ない
+    visual:
+      component:
+        name: vote-converge-gap
+        props: {}
+    notes: |-
+      しかも、その票は締切の直前に大きく動きます。
+      （1 コマ目）さっきと同じ 5 頭です。紫の線が発走 3 分前の時点の票、オレンジの帯が AI の予想する勝率です。線の形はイメージで、測った値ではありません。3 分前の時点では、人が入れた票と AI の予想はこれだけずれています。
+      実は、票の約半分は 3 分前より後に入ります。単勝の票を測ると、発走 3 分前の時点でたまっているのは確定の 52% でした。6 開催日・168 レースの中央値で、日によっては 4 割ほどしか入っていない日もあります。
+      （めくる・2 コマ目）その直前の票で、票の線が AI の予想する勝率に重なっていきます。AI から見て票が足りない馬には票が入り、入りすぎていた馬は相対的に薄まります。
+      つまり、先に人間がどう票を入れていたかは、最終的にはあまり関係ありません。最後に入る半分の票が、全体を AI の予想に寄せてしまうからです。
+      実際、自分の AI が選んだ馬は、買うと決めた後にオッズが下がります。直前の票が、同じ馬に入ってくるということです。その票を入れているのが本当に AI なのかまでは確かめられていませんが、最終的な票は、かなり正確な勝率に落ち着きます。
+      （めくる・3 コマ目）では、何を当てればいいのか。さっき、勝率と票の乖離を当てると言いました。その票が最後は AI の予想と同じになるので、当てなければいけないのは、AI の予想勝率と、実際の勝率の差です。この青緑の線が実際の勝率で、たとえば D の馬は、AI の予想より本当はもっと勝てます。この赤い差を見つけられたら、勝てます。つまり、ほかの AI がまだ気づいていないことを当てるゲームなんです。
+    variants:
+      - transition: しかも
+        rationale: "別案: 票のたまり方ではなく、人気別の単勝回収率（%）の横棒グラフを見せる案。値は docs/analysis/README.md:27-29（平地 2016〜2026、36,090 レース、最終オッズ。1〜3 番人気 0.79〜0.80 を 80 に丸め、10 番人気以下 0.63、おおむね 100 倍超 0.52）。「約半分」は research.md [c0.i4]（6 開催日・168 レースの中央値で 3 分前 52%）"
+        type: content
+        title: 直前の票と大穴
+        lead: 票の**約半分**は**3分前**より後に入る
+        bullets:
+          - "**期待値の低い大穴**にも票が入る"
+        visual:
+          chart:
+            items:
+              - label: 1〜3番人気
+                value: 80
+              - label: 10番人気以下
+                value: 63
+              - label: 100倍超
+                value: 52
+                highlight: true
+      - rationale: "別案: 折れ線ではなく、票 → オッズ → 予想AI の流れの図で見せる案。「約半分」は research.md [c0.i4]（6 開催日・168 レースの中央値で 3 分前 52%）。収束は登壇者の指示による主張で、遅い票の主が AI だという確認は題材に無い（台帳 L2294 付近は仮説）"
+        steps:
+          - {}
+          - reveal:
+              - edge:hyou->odds
+              - node:odds
+          - reveal:
+              - edge:odds->ai
+              - node:ai
+          - highlight:
+              - edge:odds->ai
+        type: content
+        title: 締切直前の票
+        lead: 票は**直前**に**AIの予想勝率**へ収束
+        bullets:
+          - 票の**約半分**は**3分前**より後に入る
+          - 先に入った人間の票は関係ない
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: hyou
+                label: 票
+                icon: sym:hyou
+                style: plain
+              - id: odds
+                label: オッズ
+                icon: sym:odds
+                style: plain
+              - id: ai
+                label: 予想AI
+                icon: sym:yosou-ai
+                style: plain
+            edges:
+              - from: hyou
+                to: odds
+                label: 直前に約半分
+                color: purple
+                arrow: true
+                kind: line
+              - from: odds
+                to: ai
+                label: 予想勝率に収束
+                color: orange
+                arrow: true
+                kind: line
+            groups: []
+            callouts: []
+    locked: true
+  - id: s_947c5f98
+    type: content
+    outlineRef: c0.i4
+    transition: では
+    rationale: ユーザーの指示（Claude Code に任せたら意外とどうにかなった、という文脈）で、title・lead を「任せたら意外とできた」という言い切りに変え、Claude Code のノードに吹き出し「実装はおまかせ」を足して最後のコマで highlight と一緒に出すようにした。$200 プラン・2週間は箇条書きにまとめた。コミットの共著者行が Claude Opus 5.5 1,601 件・Sonnet 5.5 69 件／合計 1,892 コミット（research c0.i7、git log の集計、main 4e544503）なので「ほとんど Claude が書いた」と言える。research ではコミット期間は約 5 週間（11-06〜12-10）でアウトラインの「2週間くらい」と食い違うが、アウトラインに従った。$200 はアウトラインの記述（題材では未確認）
+    steps:
+      - {}
+      - reveal:
+          - edge:jravan->cc
+          - node:cc
+      - reveal:
+          - edge:cc->ai
+          - node:ai
+      - reveal:
+          - callout:0
+        highlight:
+          - node:cc
+    title: Claude Codeに任せた
+    lead: "**Claude Code**に任せたら**意外とできた**"
+    bullets:
+      - "**$200 プラン**で**2週間**くらい"
+      - データは JRA-VAN から購入
+    visual:
+      diagram:
+        direction: right
+        nodes:
+          - id: jravan
+            label: JRA-VAN
+            icon: sym:jra-van
+            style: plain
+          - id: cc
+            label: Claude Code
+            icon: sym:claude-code
+            style: plain
+          - id: ai
+            label: 競馬予想AI
+            icon: sym:yosou-ai
+            style: plain
+        edges:
+          - from: jravan
+            to: cc
+            label: データ
+            color: gray
+            arrow: true
+            kind: line
+          - from: cc
+            to: ai
+            label: 2週間くらい
+            color: orange
+            arrow: true
+            kind: line
+        groups: []
+        callouts:
+          - target: cc
+            text: 実装はおまかせ
+    notes: |-
+      では、その AI をどうやって作ったのか、という話です。
+      （1 コマ目）まずデータです。競馬のデータは JRA-VAN から買えます。JV-Link という仕組みを通して、レースの結果やオッズなどが取れます。
+      （2 コマ目）そのデータを渡した相手が、Claude Code です。$200 プランを契約しました。
+      （3 コマ目）Claude Code を2週間くらい走らせ続けて、できあがったのがこの競馬予想AIです。
+      （4 コマ目）ここで言いたいのは、実装は Claude Code に任せた、ということです。コミットのほとんどは Claude が書いたもので、私はほとんどコードを書いていません。データを買って、Claude Code に任せる。それだけで、意外とどうにかなりました。
+    variants:
+      - transition: では
+        notes: |-
+          では、その AI を作るためのデータはどこから持ってくるのか、という話です。実は、競馬のデータは JRA-VAN から買えます。
+          （1 コマ目）JRA-VAN のデータラボというサービスで、月額は税込 2,090 円です。JV-Link という仕組みを通して、レースの結果やオッズなどのデータを取れます。手元には 1986 年からのデータがあります。個人でも、月に 2,000 円ほどで、これだけのデータが手に入るわけです。もう 1 つ用意したのが、$200 プランの Claude Code です。
+          （2 コマ目）データが買えるなら、あとは予想する AI を作るだけです。今回は自分でコードを書くのではなく、買ったデータを $200 プランの Claude Code に渡して、作らせました。
+          （3 コマ目）2週間くらい走らせ続けて、できあがったのがこの競馬予想AIです。コミットのほとんどは Claude が書いたものです。
+          （4 コマ目）データを買って、Claude Code を走らせる。それだけで予想 AI ができました。
+        rationale: 2 枚（JRA-VAN からデータが買える／$200 プランで 2 週間走らせた）を統合。主張を「買ったデータを Claude Code に渡して 2 週間ほどで予想AIができた」の 1 つに絞り、図を 1 本の流れ（JRA-VAN・$200 プラン → Claude Code → 競馬予想AI）にまとめた。月額 2,090 円・1986 年からのデータは図を大きく見せるためノートに移した。月額 2,090 円（税込）は台帳 L527 の訂正・L600（固定費の表の JRA-VAN の行）、1986 年からは docs/analysis/README.md:3（手元の raw データの範囲）。Claude Code は、コミットの共著者行が Claude Opus 5.5 1,601 件・Sonnet 5.5 69 件（research c0.i7、git log の集計、main 4e544503）であることから置いた。research ではコミット期間が約 5 週間（11-06〜12-10）でアウトラインの「2週間くらい」と食い違うが、アウトラインに従った。期間と合わないのでコミット数・行数は載せていない。プランの料金（$200）は題材では未確認。規約上クラウドで扱ってよいかは未解決（docs/spec.md:1000）なので触れない
+        steps:
+          - {}
+          - reveal:
+              - edge:jravan->cc
+              - edge:plan->cc
+              - node:cc
+          - reveal:
+              - edge:cc->ai
+              - node:ai
+          - highlight:
+              - node:ai
+        type: content
+        title: 予想AIの作り方
+        lead: "**買ったデータ**で**2週間**ほど走らせた"
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: jravan
+                label: JRA-VAN
+                icon: sym:jra-van
+                style: plain
+              - id: plan
+                label: $200 プラン
+                icon: sym:plan-200
+                style: plain
+              - id: cc
+                label: Claude Code
+                icon: sym:claude-code
+                style: plain
+              - id: ai
+                label: 競馬予想AI
+                icon: sym:yosou-ai
+                style: plain
+            edges:
+              - from: jravan
+                to: cc
+                label: データ
+                color: gray
+                arrow: true
+                kind: line
+              - from: plan
+                to: cc
+                color: gray
+                arrow: true
+                kind: line
+              - from: cc
+                to: ai
+                label: 2週間くらい
+                color: orange
+                arrow: true
+                kind: line
+            groups: []
+            callouts: []
+    locked: true
+  - id: agenda_2
+    type: agenda
+    outlineRef: c1
+    current: 2
+  - id: s_1b12b9c2
+    type: diagram
+    outlineRef: c1.i0
+    transition: では
+    rationale: "既定の content ではなく diagram: 予想AI・2 つの指標・オルカンの関係(比較)を図で見せるため。数値の出典: analysis/gatewin_20261204/results/money_f14.json と台帳 L644(本番の版 d9b631c、単勝+複勝+ワイド、元手 50 万円、2024-01〜2026-10-05、144 週・9,229 レース、年率シャープ 1.28 ± 0.54)。年 約19% は損益 265,830 円 ÷ 2.77 年 ÷ 元手 50 万円の手計算(固定費と税の前)。オルカンの数値は題材に無いので図に書いていない。"
+    steps:
+      - {}
+      - reveal:
+          - edge:ai->rieki
+          - node:rieki
+          - callout:0
+      - reveal:
+          - edge:ai->sharpe
+          - node:sharpe
+          - callout:1
+      - reveal:
+          - edge:rieki->orukan
+          - edge:sharpe->orukan
+          - node:orukan
+    title: バックテストの成績
+    lead: "**利益率**も**シャープレシオ**もオルカン超え"
+    diagram:
+      direction: right
+      nodes:
+        - id: ai
+          label: 予想AI
+          icon: sym:yosou-ai
+          style: plain
+          position:
+            row: 0
+            col: 0.5
+        - id: rieki
+          label: 利益率
+          icon: sym:riekiritsu
+          style: box-gray
+          position:
+            row: 1
+            col: 0
+        - id: sharpe
+          label: シャープレシオ
+          icon: sym:sharpe
+          style: box-gray
+          position:
+            row: 1
+            col: 1
+        - id: orukan
+          label: オルカン
+          icon: sym:orukan
+          style: plain
+          position:
+            row: 2
+            col: 0.5
+      edges:
+        - from: ai
+          to: rieki
+          color: orange
+          arrow: true
+          kind: line
+        - from: ai
+          to: sharpe
+          color: orange
+          arrow: true
+          kind: line
+        - from: rieki
+          to: orukan
+          label: 上回る
+          color: navy
+          arrow: true
+          kind: line
+        - from: sharpe
+          to: orukan
+          color: navy
+          arrow: true
+          kind: line
+      groups: []
+      callouts:
+        - target: rieki
+          text: 年 約19%
+          color: navy
+          textColor: white
+        - target: sharpe
+          text: 年率 1.28
+          color: navy
+          textColor: white
+    notes: |-
+      では、作った予想AIは投資としてどうなのか、バックテストの値を見てみます。
+      条件は、単勝・複勝・ワイドを買う本番と同じ版で、元手は50万円、2024年1月から2026年10月までの約2.8年分、9,229レースです。発走の約3分前のオッズで買い目を決めて、確定した払戻で精算しています。
+      まず利益率です。合計で約368万円を買って、損益はプラス約26.6万円、回収率は107.2%でした。1年あたりにすると約9.6万円で、元手50万円に対して年に約19%です。
+      次にシャープレシオです。リスクに対してどれだけ儲かったかを表す値で、年率で1.28でした。
+      どちらも、全世界株、いわゆるオルカンを上回っています。(※オルカンの利益率とシャープレシオの値は題材に無いので、話す前に自分で用意した値を入れる)
+      ただし、これは固定費と税金を引く前の値です。シャープレシオの標準誤差も0.54と大きく、2.8年分・1本の経路のバックテストだという点は割り引いて見てください。
+    variants:
+      - rationale: "別案: 図ではなく記号と数値を横に並べ、条件を箇条書きで添える。数値の出典は採用案と同じ(analysis/gatewin_20261204/results/money_f14.json、台帳 L644。年 約19% は 265,830 円 ÷ 2.77 年 ÷ 50 万円の手計算)。オルカンの数値は題材に無いので書いていない。"
+        type: content
+        title: バックテストの成績
+        lead: "**利益率**も**シャープレシオ**もオルカン超え"
+        bullets:
+          - 元手50万円・約2.8年分
+          - 固定費と税を引く前
+        visual:
+          icons:
+            - icon: sym:riekiritsu
+              label: 利益率 年 約19%
+            - icon: sym:sharpe
+              label: シャープレシオ 1.28
+            - icon: sym:orukan
+              label: オルカン
+    source: 1b12b9c2
+  - id: s_67bb90df
+    type: content
+    outlineRef: c1.i1
+    transition: でも
+    rationale: "指示に従い、図を横棒 3 本の専用部品（tax-three-bars）にして 4 段で出す: 払戻 → 実際の経費（当たり馬券 + 外れ馬券）と残りの実利益 → 税の計算では当たり馬券だけ引く → 残りが一時所得（赤）。式は apps/reconcile/tax_web/tax_compute.py:95-98（一時所得 = 払戻 − 当たり券の購入額）、:122（雑所得 = 払戻 − 全購入額）。数字は research [c1.i4] の実験: バックテスト年額 購入 1,328,953 円・払戻 1,424,921 円・利益 95,968 円（analysis/gatewin_20261204/results/money_f14.json の 2.77 年分を年額にした値）、外れ券 50% は仮定で、そのとき一時所得の金額 760,444 円。棒は税額ではなく所得の金額（税率は題材に無い）。題材は区分を決めていない（docs/ops/tax_ledger.md:5）が、アウトラインの「一時所得扱い」に従った。「長期的に利益は下がる」はノートで話す。"
+    steps:
+      - {}
+      - {}
+      - {}
+      - {}
+    title: 競馬の税金
+    lead: "**税金**が**実利益**以上にかかる"
+    bullets:
+      - "**一時所得**扱い"
+      - "**外れ馬券**が経費にならない"
+    visual:
+      component:
+        name: tax-three-bars
+        props:
+          payout: 1424921
+          win: 664476
+          lose: 664477
+          note: バックテストの年額・外れ馬券を5割と仮定
+    notes: |-
+      バックテストの数字だけ見ると、オルカンより良さそうに見えました。でも、ここには落とし穴があります。税金です。競馬の利益には税金がかかって、しかもこれがかなり大きいです。
+      （1 コマ目）一番上の緑の棒が、当たり馬券の払戻です。バックテストの 1 年分で、約 142 万円でした。
+      （めくる・2 コマ目）2 本目が、実際にかかった経費です。当たった馬券の購入額と、外れた馬券の購入額を合わせて、約 133 万円。払戻からこれを引いた残り、右端の矢印で示した狭い幅が実利益で、約 9.6 万円です。
+      （めくる・3 コマ目）ところが、税金の計算ではこうなりません。競馬の払戻は、基本的に一時所得という扱いになります。一時所得で経費として引けるのは、当たった馬券の購入額だけです。外れ馬券は経費になりません。点線の部分が、引けない外れ馬券です。
+      （めくる・4 コマ目）その結果、払戻から当たり馬券の分だけを引いた残り、この赤い矢印の幅が、一時所得になります。約 76 万円です。上の実利益の矢印と比べてください。実利益は 9.6 万円なのに、計算の上では 76 万円儲けたことになります。式で言うと、一時所得は、実利益に外れ馬券の購入額を足したものです。
+      ここから特別控除の 50 万円を引いて、残りの半分が課税される所得になります。この規模だと約 13 万円で、もう実利益より大きいです。しかも控除は 50 万円で固定なので、規模を 10 倍にすると、実利益 96 万円に対して課税される所得は 355 万円、実利益の 3.7 倍になります。ここに税率が掛かるので、税率が 3 割近くあれば、税金だけで実利益を超えてしまいます。つまり、勝っているのに、税金を払うと手元のお金が減る、ということが起こりえます。
+      注意点です。赤い矢印の幅は税額ではなく、所得の金額です。外れ馬券の割合は 5 割と仮定していて、実際の割合によって変わります。元手 50 万円の今の規模では、税額が実利益を超えるとまでは言えません。
+      もう 1 つ、長期的に利益は下がっていきます。今の買い方のルールで選んだ馬券を、毎回同じ金額で買い続けたとしたときの回収率を、確定したオッズで計算すると、2010 年から 2019 年は約 117% でしたが、2020 年から 2023 年は 99.8% でした。理由は、買うと決めた後に、選んだ馬のオッズが下がるからです。なぜ下がるのかは、この後で話します。
+    variants:
+      - transition: でも
+        notes: |-
+          バックテストの数字だけ見ると、オルカンより良さそうに見えました。でも、ここには落とし穴があります。税金です。競馬の利益には税金がかかって、しかもこれがかなり大きいです。
+          競馬の払戻は、基本的に一時所得という扱いになります。一時所得では、払戻から経費を引いた残りに税金がかかります。当たった馬券の購入額は、経費として引けます。
+          （めくる）ところが、外れた馬券の購入額は引けません。外れ馬券が経費にならないんです。たくさん買ってたくさん外していても、計算の上では、当たった分だけで儲けたことになります。その分、税金が膨らみます。
+          （めくる）その結果どうなるかというと、税金が実利益以上にかかります。バックテストの 1 年分の数字で計算してみます。実利益は約 9.6 万円です。ところが、一時所得の金額は、この実利益の上に外れ馬券の購入額が積み上がって、約 76 万円になります。ここから特別控除の 50 万円を引いて、残りの半分の約 13 万円が、課税される所得です。この時点で、もう実利益より大きいです。規模を 10 倍にすると、実利益は 96 万円、一時所得の金額は 760 万円になりますが、控除は 50 万円のまま増えません。なので、課税される所得は 355 万円まで膨らんで、実利益の 3.7 倍になります。この所得に税率が掛かるので、税率が 3 割近くあれば、税金だけで実利益を超えてしまいます。
+          （めくる）つまり、勝っているのに、税金を払うと手元のお金が減る、ということが起こりえます。
+          注意点です。355 万円は税額ではなく、課税される所得です。外れ馬券の割合は 5 割と仮定していて、実際の割合によって変わります。元手 50 万円の今の規模では、税額が実利益を超えるとまでは言えません。
+          もう 1 つ、長期的に利益は下がっていきます。今の買い方のルールで選んだ馬券を、毎回同じ金額で買い続けたとしたときの回収率を、確定したオッズで計算すると、2010 年から 2019 年は約 117% でしたが、2020 年から 2023 年は 99.8% でした。回収率 100% は利益ゼロなので、同じ買い方を続けているだけだと、利益はほぼ消えてしまったことになります。理由は、買うと決めた後に、選んだ馬のオッズが下がるからで、その下がり方が年々強くなっています。なお、2010 年代はルールを選ぶのに使った期間、2020 年以降は確かめに使った期間、という違いはあります。なぜ下がるのかは、この後で話します。
+        rationale: "4 枚（税金が大きい / 利益の先細り / 一時所得の計算 / 税と実利益の逆転）を「税金が実利益以上にかかる」の 1 主張に統合。前回は課税される所得（355万）と実利益（96万）の比較が主役になり、税額との比較にすり替わって不合格だった。税額は税率が題材に無く作れないので、数字の図をやめ、原因（外れ馬券が経費にならない）→ 税金 → 実利益を上回る、の 3 記号の流れだけにした。式は apps/reconcile/tax_web/tax_compute.py:11-16、:95-109、docs/ops/tax_ledger.md:97-104（一時所得 = 払戻 − 当たり券の購入額、特別控除 最高 50 万円、1/2 算入）。数字（research [c1.i4] の実験: バックテスト年額 購入 1,328,953 円・払戻 1,424,921 円・利益 95,968 円、外れ券 50% は仮定、10 倍で算入額 ÷ 実利益 = 3.70）と、回収率 117% → 99.8%（台帳 L3374 付近、records 84d593b7）はノートに移した。題材は区分を決めていない（docs/ops/tax_ledger.md:5）が、アウトラインの「一時所得扱い」に従った。「長期的に利益は下がる」は別の主張なので画面には出さずノートで話す。"
+        steps:
+          - {}
+          - reveal:
+              - edge:hazure->zeikin
+              - node:zeikin
+          - reveal:
+              - edge:zeikin->rieki
+              - node:rieki
+          - highlight:
+              - node:zeikin
+        type: content
+        title: 競馬の税金
+        lead: "**税金**が**実利益**以上にかかる"
+        bullets:
+          - "**一時所得**扱い"
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: hazure
+                label: 外れ馬券
+                icon: sym:hazure-baken
+                style: plain
+              - id: zeikin
+                label: 税金
+                icon: sym:zeikin
+                style: plain
+              - id: rieki
+                label: 実利益
+                icon: sym:jitsu-rieki
+                style: plain
+            edges:
+              - from: hazure
+                to: zeikin
+                label: 経費にならない
+                color: gray
+                arrow: true
+                kind: line
+              - from: zeikin
+                to: rieki
+                label: 上回る
+                color: gray
+                arrow: true
+                kind: line
+            groups: []
+            callouts: []
+      - rationale: "別案: 数字の棒ではなく、しくみの図（当たり馬券は経費に引ける・外れ馬券は引けない → 税金が実利益を超える）で見せる。式は apps/reconcile/tax_web/tax_compute.py:95-109。数字はノートで話す。"
+        steps:
+          - {}
+          - reveal:
+              - edge:hazure->keihi
+          - reveal:
+              - edge:keihi->zeikin
+              - node:zeikin
+          - highlight:
+              - node:zeikin
+        type: content
+        title: 利益にかかる税金
+        lead: "**税金**が**実利益**以上にかかる"
+        bullets:
+          - "**一時所得**扱い"
+        visual:
+          diagram:
+            direction: right
+            nodes:
+              - id: atari
+                label: 当たり馬券
+                icon: sym:baken
+                style: plain
+                position:
+                  row: 0
+                  col: 0
+              - id: hazure
+                label: 外れ馬券
+                icon: sym:hazure-baken
+                style: plain
+                position:
+                  row: 1
+                  col: 0
+              - id: keihi
+                label: 経費
+                icon: sym:keihi
+                style: plain
+                position:
+                  row: 0.5
+                  col: 1
+              - id: zeikin
+                label: 税金
+                icon: sym:zeikin
+                style: plain
+                position:
+                  row: 0.5
+                  col: 2
+            edges:
+              - from: atari
+                to: keihi
+                label: 引ける
+                color: teal
+                arrow: true
+                kind: line
+              - from: hazure
+                to: keihi
+                label: 引けない
+                dashed: true
+                color: gray
+                arrow: true
+                kind: line
+              - from: keihi
+                to: zeikin
+                label: 実利益を超える
+                arrow: true
+                kind: block
+            groups: []
+            callouts: []
+    locked: true
+  - id: s_aaffb02b
+    type: content
+    outlineRef: c1.i2
+    title: 投資としての競馬
+    lead: 他の AI も進化する
+    bullets:
+      - 利益率が悪化していく
+    notes: |-
+      説明: 他の AI も進化する
+      - 利益率が悪化していく
+  - id: agenda_3
+    type: agenda
+    outlineRef: c2
+    current: 3
+  - id: s_84f055c3
+    type: content
+    outlineRef: c2.i0
+    title: 娯楽としての競馬
+    lead: なんだかんだ予想が楽しい
+    bullets:
+      - 見ていると好きな馬も出てくる
+    notes: |-
+      説明: なんだかんだ予想が楽しい
+      - 見ていると好きな馬も出てくる
+  - id: s_daaed63a
+    type: content
+    outlineRef: c2.i1
+    transition: そこで
+    rationale: "画像は既存の実際のDiscord投稿のスクリーンショット(assets/keibabot.png)を残す。特殊な単語 Claude Code を見せるため、説明済みの図 s_947c5f98 を JRA-VAN と Claude Code に絞って再掲(中身は Claude Code・データを見られる、の図示)。事実: Bot はシステムが買った馬券を自分で買った当人として通知に反応(apps/notify_persona/system.md:1-3、skills/chrono-genesis/SKILL.md:8-10)。文面は Claude Agent SDK で作り会話では Skill・Bash・Read 等を使える(src/kbai/ops/monitor/persona_writer.py:22-28、:132-148)。読み取り専用のデータ用スキルでレース・払戻・オッズ等を調べて答える(apps/notify_persona/reply.md:7-8、:15、skills/keiba-data/SKILL.md:1-10)。アウトラインの表記「Claude Code」に従う(実装は Claude Agent SDK)"
+    title: AI馬券師Bot
+    lead: "**予想AIの買い目**を**自分の予想**として話す"
+    bullets:
+      - 中身は**Claude Code**
+      - "**データ**を調べて答える"
+    visual:
+      image:
+        src: assets/keibabot.png
+    recall:
+      from: s_947c5f98
+      keep:
+        - jravan
+        - cc
+      focus:
+        - cc
+    notes: |-
+      そこで作ったのが、AI馬券師Botです。このBotは、予想AIと同じ予想を自分でした、という体裁で話します。
+      実際に馬券を買っているのは予想AIです。買った・当たった・外れたといった通知がBotに届くと、Botは「自分で買った当人」としてDiscordに投稿します。画面のように「10番の単勝を100円、オッズ10.6倍で買いました！」と、自分の予想として話してくれます。
+      このBotの中身は Claude Code です。正確には Claude Agent SDK で動かしていて、Claude Code と同じ道具が使えます。
+      なので、データも見られます。Discordで話しかけると、Botはまずデータを調べに行きます。レースや出走馬、オッズ、払戻、血統、それから予想AI自身の判断と注文まで見たうえで答えます。
+      データは読み取り専用で、馬券を買う・止めるといった頼みは断るようにしています。
+    variants:
+      - transition: そこで
+        notes: |-
+          そこで作ったのが、AI馬券師Botです。このBotは、AIと同じ予想をした体裁で話します。
+          実際に馬券を買っているのは予想AIです。買った・当たった・外れたといった通知がBotに届きます。
+          このBotの中身は Claude Code です。正確には Claude Agent SDK で動かしていて、Claude Code と同じ道具が使えます。
+          なので、データも見られます。Discord で話しかけると、Bot はその場で答えを作るのではなく、まずデータを調べに行きます。
+          見られるのは、レースや出走馬、オッズ、払戻、血統、それから予想AI 自身の判断と注文です。データは読み取り専用で、馬券を買う・止めるといった頼みは断るようにしています。
+          「さっきのレースどうだった？」と聞くと、実際のデータを見たうえで答えてくれます。
+          そしてBotは、自分で予想して自分で買った当人として、Discordで話してくれます。
+          つまり、予想AIの買い目が、Botの口から「私の予想」として出てくるわけです。
+        rationale: 2 枚（s_daaed63a・s_8f047b3e）を統合。Bot はシステムが買った馬券を「自分で買った当人」として通知に反応する(apps/notify_persona/system.md:1-3、skills/chrono-genesis/SKILL.md:8-10)。反応する通知は購入・的中・外れなど(system.md:19-36)。Bot の文面は Claude Agent SDK で作り、会話の返事では Skill・Bash・Read・Grep・Glob などを使える(src/kbai/ops/monitor/persona_writer.py:22-28、:132-148)。会話では読み取り専用のデータ用スキルでレース・出走馬・払戻・オッズ・血統・システム自身の判断と注文を調べてから答える(apps/notify_persona/reply.md:7-8、:15、skills/keiba-data/SKILL.md:1-10)。アウトラインの表記「Claude Code」に従った（題材の実装は Claude Agent SDK）。線のラベル「私の予想」は発言の引用ではなく、当人として話すことの図示（文字の縮小を避けるため「私が買いました」から短くした）。図のデータは馬・オッズの 2 つに絞り、残りはノートで話す。最後のコマは主張が表れる Bot→Discord の線で終える
+        steps:
+          - {}
+          - reveal:
+              - edge:baken->bot
+              - node:bot
+          - reveal:
+              - edge:bot->cc
+              - node:cc
+          - reveal:
+              - edge:cc->uma
+              - group:data
+              - node:uma
+              - node:odds
+          - reveal:
+              - edge:bot->discord
+              - node:discord
+        type: content
+        title: AI馬券師Bot
+        lead: "**予想AIの買い目**を**自分の予想**として話す"
+        visual:
+          diagram:
+            direction: down
+            nodes:
+              - id: ai
+                label: 予想AI
+                icon: sym:yosou-ai
+                style: plain
+                position:
+                  row: 0
+                  col: 0
+              - id: baken
+                label: 馬券
+                icon: sym:baken
+                style: plain
+                position:
+                  row: 0
+                  col: 1
+              - id: bot
+                label: AI馬券師Bot
+                icon: sym:baken-bot
+                style: plain
+                position:
+                  row: 0
+                  col: 2
+              - id: cc
+                label: Claude Code
+                icon: sym:claude-code
+                style: plain
+                position:
+                  row: 1
+                  col: 2
+              - id: uma
+                label: 馬
+                icon: sym:uma
+                style: box-gray
+                position:
+                  row: 1
+                  col: 1
+              - id: odds
+                label: オッズ
+                icon: sym:odds
+                style: box-gray
+                position:
+                  row: 1
+                  col: 0
+              - id: discord
+                label: Discord
+                icon: sym:discord
+                style: plain
+                position:
+                  row: 0
+                  col: 3
+            edges:
+              - from: ai
+                to: baken
+                label: 購入
+                color: gray
+                arrow: true
+                kind: line
+              - from: baken
+                to: bot
+                label: 通知
+                color: gray
+                arrow: true
+                kind: line
+              - from: bot
+                to: cc
+                label: 中身
+                dashed: true
+                arrow: false
+                kind: line
+              - from: cc
+                to: uma
+                label: 調べる
+                arrow: true
+                kind: line
+              - from: bot
+                to: discord
+                label: 「私の予想」
+                color: orange
+                arrow: true
+                kind: line
+            groups:
+              - id: data
+                label: データ
+                children:
+                  - uma
+                  - odds
+                style: dashed
+                color: navy
+                labelColor: navy
+            callouts: []
+    source: e736cc39
+    review:
+      pass: true
+      perceived: AI馬券師Botは、JRA-VANのデータをClaude Codeで調べて答えるAIで、その予想AIの買い目を自分の予想として話す仕組みである。
+      reason: 受け取った主張は「予想AIの買い目を自分の予想として話す仕組み」で、意図した主張と中身が一致している。JRA-VANやツイート本文など細部が読めない点は補足の範囲で、主張の理解には影響しない。
+      at: 2026-12-11T18:51:13.934Z
+  - id: s_d1c5d711
+    type: content
+    outlineRef: c2.i2
+    transition: そうなると
+    rationale: 2 枚(予想談義・外れた日)を統合。前回は「慰める」が主役に見えたので、図は 自分 と Bot が「この馬良さそう」と話す場面だけにし、外れ馬券・落ち込む・慰めるの線は削って箇条書き 1 行とノートに移した。強調(赤)は話す線だけ。Bot は前夜の予想で、気になった馬のどこに目を引かれたかを話す(apps/notify_persona/system.md:49-57)。会話の返事もできる(apps/notify_persona/reply.md:7-8)。外れの通知には「悔しさを短く、素直に。取り返そうとはしません」と反応する(apps/notify_persona/system.md:27-29、skills/chrono-genesis/SKILL.md:16)。「この馬良さそう」「慰めるのも楽しい」はアウトラインの子項目の文言で、実際の発言の引用ではない。「自分」は辞書にない一般の登場人物なので人のアイコン(gray)。箇条書きは補足 1 行だけ(主張を図に集めるため 2 項目にしない)
+    steps:
+      - {}
+      - reveal:
+          - edge:me->bot
+      - highlight:
+          - edge:me->bot
+    title: Botと予想談義
+    lead: "**予想**について**話す**のが楽しい"
+    bullets:
+      - 外れた日は慰めるのも楽しい
+    visual:
+      image:
+        src: assets/keibabot.png
+    notes: |-
+      こうなると、予想について話すのが楽しいんです。
+      Botは前の晩に、気になった馬を挙げて、どこに目を引かれたかを話してくれます。
+      それを見て、こちらも「この馬良さそう」と返す。データを見られるので、聞けば調べて答えてくれます。
+      1 人で予想を眺めるのではなく、同じ馬を見ながら話せる相手がいる。これが思った以上に楽しいです。
+
+      もちろん、外れることもあります。
+      外れたら、Botは落ち込みます。悔しさを短く、素直に言うようにしてあって、「取り返そう」とは言いません。
+      そこに「次があるよ」と声をかける。この、慰めるのも楽しいんです。
+      当たって一緒に喜ぶだけでなく、外れた日にも話す相手がいる。これが娯楽としての競馬の良さだと思っています。
+    variants:
+      - transition: そうなると
+        rationale: "別案: 図ではなく、記号 3 つと箇条書き 2 行で見せる。事実の出典は採用案と同じ(apps/notify_persona/system.md:27-29・49-57、reply.md:7-8)"
+        type: content
+        title: Botと予想談義
+        lead: "**予想**について**話す**のが楽しい"
+        bullets:
+          - 「この馬良さそう」と話す
+          - 外れたら落ち込むBotを**慰める**
+        visual:
+          icons:
+            - icon: sym:uma
+              label: 馬
+            - icon: sym:baken-bot
+              label: AI馬券師Bot
+            - icon: sym:hazure-baken
+              label: 外れ馬券
+      - transition: そうなると
+        rationale: "別案: 線のある図ではなく、馬をはさんだ記号 3 つと箇条書き 2 行で見せる。外れ馬券の記号は出さない(慰めるが主役に見えないように)。事実の出典は採用案と同じ(apps/notify_persona/system.md:27-29・49-57、reply.md:7-8)"
+        type: content
+        title: Botと予想談義
+        lead: "**予想**について**話す**のが楽しい"
+        bullets:
+          - 「この馬良さそう」と言い合う
+          - 外れた日は慰めるのも楽しい
+        visual:
+          icons:
+            - icon: mdi:account
+              label: 自分
+              iconColor: gray
+            - icon: sym:uma
+              label: 馬
+            - icon: sym:baken-bot
+              label: AI馬券師Bot
+    source: faa70b3e
+    review:
+      pass: true
+      perceived: 予想について話すのは楽しく、外れた日は慰めるのも楽しい——自分とAI馬券師Botの会話で予想を楽しむ、という話だと受け取られる。
+      reason: 意図した「予想について話すのが楽しい」が、そのまま主張として受け取られている。慰めやBotとの会話が加わっているのは補足の範囲。
+      at: 2026-12-11T16:35:00.325Z
+    locked: true
+  - id: agenda_4
+    type: agenda
+    outlineRef: c3
+    current: 4
+  - id: s_feceb586
+    type: summary
+    outlineRef: c3
+    transition: 最後に
+    rationale: アウトライン c3 の 3 項目と子項目だけで構成。新しい事実・数字は足していない。各行は c0〜c2 の章の主張（票の相手は AI／バックテストは良いが税と先細り／Bot と話す楽しさ）に対応。「AI」を記号で見せるため、説明済みの図「同じ馬を狙うライバル」（予想AI・馬・他の AI）を再掲した。title は章名「まとめ」の繰り返しを避けた
+    title: 今日の持ち帰り
+    bullets:
+      - 競馬は最終的に**AIとの勝負**
+      - text: 頑張ってAIを作れば**意外と勝てる**
+        children:
+          - 投資としては**おすすめしない**
+      - "**Bot**をつけると**楽しい**"
+    recall:
+      from: s_22521cc8
+      keep:
+        - ai
+        - uma
+        - other
+    notes: |-
+      最後に、今日の話をまとめます。
+      1 つ目。競馬は最終的に AI との勝負です。勝つ馬を当てるのではなく、勝率と票のずれを当てるゲームで、その票は締切の直前に入ってきます。そして、図のように、同じ馬を狙う相手も年々賢くなっています。
+      2 つ目。それでも、頑張って AI を作れば意外と勝てます。バックテストの数字は良いものが出ました。ただ、投資としてはおすすめしません。税金が大きいですし、放っておけば利益は削られていく向きにあります。
+      3 つ目。Bot をつけると楽しいです。予想について話したり、外れた日に慰めたりできる相手がいると、競馬は娯楽としてちゃんと楽しめます。
+      5000兆円は手に入りませんが、作って遊ぶ題材としてはおすすめです。ありがとうございました。
+    source: feceb586
+    review:
+      pass: true
+      perceived: 競馬は最終的にAIとの勝負になるので、頑張ってAIを作れば意外と勝てるが、投資としてはおすすめしない。ただしBotをつけると楽しい。
+      reason: 「最終的にAIとの勝負」「頑張ってAIを作れば意外と勝てる」「Botをつけると楽しい」の3点がすべて伝わっている。「投資としてはおすすめしない」が加わっているのは補足まで含めて受け取られただけで、中心の主張はずれていない。
+      at: 2026-12-11T16:18:02.736Z
