@@ -225,6 +225,19 @@ symbols:
       - mdi:horse
       - mdi:heart
     color: teal
+  - id: kousatsu
+    term: 考察
+    aliases: []
+    icons:
+      - material-symbols:lightbulb
+    color: teal
+  - id: tekichu
+    term: 的中
+    aliases:
+      - 当たり
+    icons:
+      - mdi:party-popper
+    color: teal
 slides:
   - id: title
     type: title
@@ -1114,6 +1127,7 @@ slides:
               - label: 2020〜25年
                 value: 104.3
                 highlight: true
+    locked: true
   - id: agenda_3
     type: agenda
     outlineRef: c2
@@ -1121,13 +1135,72 @@ slides:
   - id: s_84f055c3
     type: content
     outlineRef: c2.i0
-    title: 娯楽としての競馬
-    lead: なんだかんだ予想が楽しい
+    transition: それでも
+    rationale: ユーザー指示で、図を予想の楽しさ（考察 → 予想 → 的中）に絞り、箇条書きを指定の 2 行にした。題材に裏づけのない感想の項目なので事実は足していない。子項目「好きな馬」はノートで話す
+    steps:
+      - {}
+      - reveal:
+          - edge:kousatsu->yosou
+          - node:yosou
+      - reveal:
+          - edge:yosou->tekichu
+          - node:tekichu
+      - highlight:
+          - node:tekichu
+    title: それでも続ける理由
+    lead: なんだかんだ**予想が楽しい**
     bullets:
-      - 見ていると好きな馬も出てくる
+      - "**考察**の余地がある"
+      - 難しいからこそ**当たると嬉しい**
+    visual:
+      diagram:
+        direction: right
+        nodes:
+          - id: kousatsu
+            label: 考察
+            icon: sym:kousatsu
+            style: plain
+          - id: yosou
+            label: 予想
+            icon: sym:yosou
+            style: plain
+          - id: tekichu
+            label: 的中
+            icon: sym:tekichu
+            style: plain
+        edges:
+          - from: kousatsu
+            to: yosou
+            color: teal
+            arrow: true
+            kind: line
+          - from: yosou
+            to: tekichu
+            label: 難しい
+            color: teal
+            arrow: true
+            kind: line
+        groups: []
+        callouts: []
     notes: |-
-      説明: なんだかんだ予想が楽しい
-      - 見ていると好きな馬も出てくる
+      ここまで、投資としては税金もあるし、他の AI も進化するので厳しい、という話をしてきました。それでも続けているのは、なんだかんだ予想が楽しいからです。競馬には考察の余地があります。
+      （次のコマ）考えた結果を予想にします。
+      （次のコマ）ただ、予想は難しくて、なかなか当たりません。
+      （次のコマ）難しいからこそ、当たるとすごく嬉しいんですね。それに、毎週レースを見ていると、だんだん好きな馬も出てきます。お金の話とは別に、娯楽として競馬が楽しくなってきます。
+    variants:
+      - rationale: "別案: 図の流れではなく、記号 2 つを並べて箇条書き 1 行で支える"
+        type: content
+        title: それでも続ける理由
+        lead: なんだかんだ**予想が楽しい**
+        bullets:
+          - 見ていると**好きな馬**も出てくる
+        visual:
+          icons:
+            - icon: sym:yosou
+              label: 予想
+            - icon: sym:suki-uma
+              label: 好きな馬
+    locked: true
   - id: s_daaed63a
     type: content
     outlineRef: c2.i1
