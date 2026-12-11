@@ -1,0 +1,70 @@
+{
+  "dir": "/home/mazrean/programs/slides/dist/trap-conference-2026",
+  "config": {
+    "review": "haiku",
+    "judge": "sonnet",
+    "concurrency": 2,
+    "maxTurns": 30,
+    "researchMaxTurns": 80
+  },
+  "summary": {
+    "items": 1,
+    "ok": 1,
+    "lintClean": 1,
+    "reviewed": 1,
+    "passed": 1,
+    "costUsd": 0.9560927
+  },
+  "results": [
+    {
+      "slideId": "s_03200dd2",
+      "outlineRef": "c0.i0",
+      "attempts": 1,
+      "ok": true,
+      "lintErrors": 0,
+      "claim": "- 「8割」「総どり」は単勝の説明です。題材のコードではワイドの払戻は 77.5% で、複勝・ワイドの払戻の式は別です。スライドはアウトラインどおり「8割」とし、ノートで「単勝の場合、券種で少し違う」と一言添えました。",
+      "costUsd": 0.9560927,
+      "toolCalls": [
+        [
+          "get_outline",
+          "get_slide",
+          "get_deck",
+          "search_icons",
+          "upsert_slide",
+          "render_slide",
+          "upsert_slide",
+          "render_slide",
+          "add_variant",
+          "set_notes"
+        ]
+      ],
+      "verdict": {
+        "slideId": "s_03200dd2",
+        "outlineRef": "c0.i0",
+        "metrics": {
+          "chars": 37,
+          "emphasis": 4,
+          "elements": 2
+        },
+        "raw": {
+          "viewer": "{\"claim\": \"競馬では、勝つ馬を当てた人が掛け金の8割を原資とする払戻金を総取りできる\", \"firstLook\": \"左上の大見出し「競馬のしくみ」\", \"needsReading\": [\"「勝つ馬を当てるとお金がもらえる」のサブタイトル\", \"「掛け金の8割が分配」の箇条書き（8割の意味）\", \"「勝った馬に入れた人が総どり」の箇条書き（総どりの意味）\", \"図中の「8割」「払戻」「総どり」の矢印とラベルの関係\", \"右下のQRコードと「@mazrean22」\"]}",
+          "judge": "{\"pass\": true, \"reason\": \"聴衆は「勝つ馬を当てた人がお金（払戻金）をもらえる」という中身を受け取っており、意図した主張と一致している。掛け金の8割や総取りは補足レベルの細部で、そこまで含めて受け取られても問題ない。\"}"
+        },
+        "costUsd": 0.0076135000000000005,
+        "viewer": {
+          "claim": "競馬では、勝つ馬を当てた人が掛け金の8割を原資とする払戻金を総取りできる",
+          "firstLook": "左上の大見出し「競馬のしくみ」",
+          "needsReading": [
+            "「勝つ馬を当てるとお金がもらえる」のサブタイトル",
+            "「掛け金の8割が分配」の箇条書き（8割の意味）",
+            "「勝った馬に入れた人が総どり」の箇条書き（総どりの意味）",
+            "図中の「8割」「払戻」「総どり」の矢印とラベルの関係",
+            "右下のQRコードと「@mazrean22」"
+          ]
+        },
+        "pass": true,
+        "reason": "聴衆は「勝つ馬を当てた人がお金（払戻金）をもらえる」という中身を受け取っており、意図した主張と一致している。掛け金の8割や総取りは補足レベルの細部で、そこまで含めて受け取られても問題ない。"
+      }
+    }
+  ]
+}
